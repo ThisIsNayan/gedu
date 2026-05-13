@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(to bottom right,#ffb6d9,#ffd6ea,#ffe6f2);
+            font-family:Arial, sans-serif;
+            overflow:hidden;
+        }
+
+        .page{
+            display:none;
+        }
+
+        .active{
+            display:block;
+        }
+
+        .box{
+            background:white;
+            padding:40px;
+            width:420px;
+            text-align:center;
+            border-radius:25px;
+            box-shadow:0 10px 30px rgba(255,105,180,0.3);
+        }
+
+        h1{
+            color:#ff1493;
+            font-size:32px;
+            margin-bottom:30px;
+        }
+
+        button{
+            padding:14px 30px;
+            font-size:18px;
+            border:none;
+            border-radius:50px;
+            cursor:pointer;
+            transition:0.2s;
+        }
+
+        #startBtn{
+            background:#ff1493;
+            color:white;
+        }
+
+        #startBtn:hover{
+            transform:scale(1.08);
+            background:#ff0080;
+        }
+
+        .buttons{
+            position:relative;
+            height:120px;
+        }
+
+        #yes{
+            background:#ff1493;
+            color:white;
+            margin-right:20px;
+        }
+
+        #yes:hover{
+            transform:scale(1.1);
+            background:#ff0080;
+        }
+
+        #no{
+            background:#ffc0cb;
+            color:#cc0066;
+            position:absolute;
+        }
+
+        #message{
+            margin-top:25px;
+            font-size:24px;
+            color:#ff1493;
+            display:none;
+        }
+
+        .heart{
+            position:absolute;
+            color:pink;
+            font-size:25px;
+            animation:float 5s linear infinite;
+        }
+
+        @keyframes float{
+            from{
+                transform:translateY(100vh);
+                opacity:1;
+            }
+            to{
+                transform:translateY(-120vh);
+                opacity:0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- First Page -->
+    <div class="page active" id="page1">
+        <div class="box">
+            <h1>A question for my gedu 😘</h1>
+
+            <button id="startBtn">
+                Go To Question 💌
+            </button>
+        </div>
+    </div>
+
+    <!-- Second Page -->
+    <div class="page" id="page2">
+        <div class="box">
+            <h1>Will you let me kiss you Gedu? ❤️</h1>
+
+            <div class="buttons">
+                <button id="yes">Yes 💖</button>
+                <button id="no">No 🙈</button>
+            </div>
+
+            <div id="message">
+                Yayyy ❤️😘
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById("startBtn");
+        const page1 = document.getElementById("page1");
+        const page2 = document.getElementById("page2");
+
+        const noBtn = document.getElementById("no");
+        const yesBtn = document.getElementById("yes");
+        const message = document.getElementById("message");
+
+        startBtn.addEventListener("click", function(){
+            page1.classList.remove("active");
+            page2.classList.add("active");
+        });
+
+        noBtn.style.left = "220px";
+        noBtn.style.top = "0px";
+
+        document.addEventListener("mousemove", function(e){
+
+            if(!page2.classList.contains("active")){
+                return;
+            }
+
+            const rect = noBtn.getBoundingClientRect();
+
+            const distanceX = e.clientX - (rect.left + rect.width/2);
+            const distanceY = e.clientY - (rect.top + rect.height/2);
+
+            const distance = Math.sqrt(distanceX*distanceX + distanceY*distanceY);
+
+            if(distance < 120){
+
+                const newX = Math.random() * (window.innerWidth - 100);
+                const newY = Math.random() * (window.innerHeight - 60);
+
+                noBtn.style.position = "fixed";
+                noBtn.style.left = newX + "px";
+                noBtn.style.top = newY + "px";
+            }
+        });
+
+        yesBtn.addEventListener("click", function(){
+            message.style.display = "block";
+        });
+
+        function createHeart(){
+            const heart = document.createElement("div");
+
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(()=>{
+                heart.remove();
+            },5000);
+        }
+
+        setInterval(createHeart,300);
+    </script>
+
+</body>
+</html>
